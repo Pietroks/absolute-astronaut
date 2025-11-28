@@ -1,0 +1,51 @@
+---
+import Button from './Button.astro';
+
+export interface Props {
+    img: string;
+    title: string;
+    text: string;
+    link: string;
+}
+
+const { img, title, text, link } = Astro.props;
+---
+
+<div class="blogItem w-full flex flex-col gap-8">
+    <button class="blogToggle rounded-3xl flex flex-col cursor-pointer justify-end items-center p-5 bg-top bg-cover bg-no-repeat font-bold text-white h-[200px] w-full md:w-[95%]  mx-auto shadow-md shadow-purple-600 transition-all hover:scale-[1.02] hover:shadow-xl hover:shadow-purple-950 duration-700"
+        style={`background-image: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0)), url('${img}');`}
+    >
+        <span class="text-center text-2xl">{title}</span>
+    </button>
+
+    <div class="blogContent max-h-0 overflow-hidden transition-[max-height] duration-700 ease-in-out flex flex-col items-center mx-auto w-[90%] mb-6 -mt-7 md:mb-0 md:mt-0">
+        <div class="p-5 flex flex-col items-center border-b border-l border-r rounded-b-3xl">
+            <p class="mb-5 text-left font-semibold text-gray-700 lg:text-xl xl:text-base">{text}</p>
+            <Button href={link} class='text-sm px-6 py-2 bg-orange-600'>Ler mais</Button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const blogToggles = document.querySelectorAll('.blogToggle');
+
+    blogToggles.forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+            const content = toggle.nextElementSibling as HTMLElement;
+            const isOpening = content.classList.contains('max-h-0');
+
+            blogToggles.forEach((t) => {
+                const c = t.nextElementSibling as HTMLElement;
+                if (c) {
+                    c.classList.add('max-h-0');
+                    c.classList.remove('max-h-[600px]'); 
+                }
+            });
+
+            if (isOpening) {
+                content.classList.remove('max-h-0');
+                content.classList.add('max-h-[600px]');
+            }
+        });
+    });
+</script>

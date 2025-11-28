@@ -1,0 +1,100 @@
+---
+export interface Props {
+    title: string;
+    description: string;
+}
+
+const {
+    title = "Bacharelado Letras e Libras - Uníntese",
+    description = "Curso de bacharelado em Letras e Libras da Uníntese tem 3 anos de duração e conta com a equipe mais preparada do Brasil no ensino da Língua Brasileira de Sinais. Aulas são on-line e podem ser feitas diretamente de sua casa",
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+    <head>
+        <meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://letraslibras.com.br/" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content="/img/meta-imagem.png" />
+
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content="https://letraslibras.com.br/" />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content="/img/meta-imagem.png" />
+
+		<link rel="icon" type="image/x-icon" href="/favicon.svg" />
+		<meta name="keywords" content="Graduação em Libras, Bacharelado em Linguagem Brasileira de Sinais, etc..." />
+
+		<meta name="referrer" content="no-referrer" />
+		<meta http-equiv="X-Content-Type-Options" content="nosniff" />
+		<meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+		<meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains" />
+		<meta http-equiv="Content-Language" content="pt-BR" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="feature-policy" content="geolocation 'none'; microphone 'none'; camera 'none'" />
+
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-FD8GMEVPBN"></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', 'G-FD8GMEVPBN');
+		</script>
+
+		<script type='text/javascript' is:inline>
+			window.smartlook||(function(d) {
+			var o=smartlook=function(){ o.api.push(arguments)},h=d.getElementsByTagName('head')[0];
+			var c=d.createElement('script');o.api=new Array();c.async=true;c.type='text/javascript';
+			c.charset='utf-8';c.src='https://web-sdk.smartlook.com/recorder.js';h.appendChild(c);
+			})(document);
+			smartlook('init', '41f84d81b58cad365740cae1649f4067c8e75447', { region: 'eu' });
+		</script>
+		
+		<script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+		new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+		'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-T9S69ZV');</script>
+		<meta name="facebook-domain-verification" content="ioyz97ct8z3mv267p78rn9e1jfm8yd" />
+
+		<script is:inline>
+		!function(f,b,e,v,n,t,s)
+		{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+		n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+		if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+		n.queue=[];t=b.createElement(e);t.async=!0;
+		t.src=v;s=b.getElementsByTagName(e)[0];
+		s.parentNode.insertBefore(t,s)}(window, document,'script',
+		'https://connect.facebook.net/en_US/fbevents.js');
+		fbq('init', '1249734051823016');
+		fbq('track', 'PageView');
+		</script>
+		<noscript><img height="1" width="1" style="display:none"
+		src="https://www.facebook.com/tr?id=1249734051823016&ev=PageView&noscript=1"
+		/></noscript>
+    </head>
+
+    <body class="antialiased"> <noscript><iframe src="https://www.googletagmanager.com/gtm.js?id=GTM-T9S69ZV"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+        <slot />
+        
+    </body>
+</html>
+
+<style is=global>
+    html {
+        font-feature-settings: 'cv02','cv03','cv04','cv11';     
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale; 
+        scroll-behavior: smooth; 
+    }	
+</style>

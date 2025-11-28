@@ -1,0 +1,17 @@
+---
+export interface Props {
+    statistic: string;
+    label: string;
+    prefix?: string;
+}
+
+const { statistic, label, prefix } = Astro.props;
+---
+
+<div class="text-center">
+    {prefix && (
+        <p class="text-sm lg:text-xl xl:text-sm">{prefix}</p>
+    )}
+    <h5 class="text-3xl lg:text-4xl xl:text-3xl font-bold text-gray-700">{statistic}</h5>
+    <p class="text-sm lg:text-xl xl:text-sm">{label}</p>
+</div>

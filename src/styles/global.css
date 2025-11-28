@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+#mauticform_interessadonoeditaldebachareladoletraslibras_submit {
+  text-align: center !important;
+}
+
+#mauticform_input_interessadonoeditaldebachareladoletraslibras_submit {
+  padding-left: 2rem;
+  padding-right: 2rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  background: #f54a00;
+  border: none;
+  font-weight: bold;
+  color: #ffffff;
+  text-align: center;
+  font-size: 1.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.7s ease-in-out;
+}
+
+#mauticform_input_interessadonoeditaldebachareladoletraslibras_submit:hover {
+  transform: translateY(-0.25rem) scale(1.1);
+  box-shadow: 0 10px 15px -3px rgba(17, 24, 39, 0.8);
+  background-color: #f59e0b;
+  color: #78350f;
+}
+
+#mauticform_input_interessadonoeditaldebachareladoletraslibras_primeiro_nome,
+#mauticform_input_interessadonoeditaldebachareladoletraslibras_email_valido,
+#mauticform_input_interessadonoeditaldebachareladoletraslibras_whatsapp_com_ddd {
+  color: black;
+}

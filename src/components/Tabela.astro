@@ -1,0 +1,67 @@
+---
+export interface Props {
+    title?: string;
+    headers: string[];
+    rows: string[][];
+    titleSize?: string;
+    headerSize?: string;
+    rowSize?: string;
+    tableWidth?: string;
+    containerClass?: string;
+    wrapperClass?: string;
+    padding?: string;
+}
+
+const { title, headers, rows } = Astro.props;
+
+const titleSize = Astro.props.titleSize || 'md:text-3xl';
+const headerSize = Astro.props.headerSize || 'md:text-2xl';
+const rowSize = Astro.props.rowSize || 'md:text-2xl';
+const tableWidth = Astro.props.tableWidth || 'w-full';
+const containerClass = Astro.props.containerClass ?? "md:px-8 mb-3";
+const wrapperClass = Astro.props.wrapperClass ?? "overflow-x-auto border-2 border-purple-900 rounded-lg shadow-2xl";
+const cellPadding = Astro.props.padding ?? "md:px-6 py-4";
+const headerPadding = Astro.props.padding ?? "md:px-6 py-3";
+const titlePadding = Astro.props.padding ?? "md:px-6 py-4";
+---
+
+<div class:list={[containerClass]}>
+    <div class:list={[wrapperClass]}>
+        <table class:list={["divide-y-2 divide-gray-800 table-fixed -mt-1", tableWidth]}>
+            <thead class="bg-purple-900 text-white">
+                {title && ( <tr>
+                    <th scope="col" colspan={headers.length} class:list={[
+                        'font-bold text-center',
+                        titleSize,
+                        titlePadding
+                    ]}>{title}</th> 
+                </tr>)}
+                <tr class="bg-white text-purple-900 text-center divide-x-2">
+                    {headers.map((header, index) => (
+                        <th scope="col" class:list={[
+                            "font-semibold uppercase tracking-wider",
+                            headerSize,
+                            headerPadding,
+                            index === 0 ? 'text-left ' : 'text-center'
+                        ]}>{header}</th>
+                    ))}
+                </tr>
+            </thead>
+
+            <tbody class="bg-white divide-y divide-gray-200">
+                {rows.map((row) => (
+                    <tr class="hover:bg-gray-500 divide-x-2">
+                        {row.map((cell, index) => (
+                            <td class:list={[
+                                "text-gray-700 hover:text-white",
+                                rowSize,
+                                cellPadding,
+                                index === 0 ? 'text-left' : 'text-center'
+                            ]} set:html={cell}></td>
+                        ))}
+                    </tr>
+                ))}
+            </tbody>
+        </table>
+    </div>
+</div>

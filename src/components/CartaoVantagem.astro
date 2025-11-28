@@ -1,0 +1,19 @@
+---
+export interface Props {
+    imgSrc: string;
+    imgAlt: string;
+    title: string;
+}
+
+const { imgSrc, imgAlt, title } = Astro.props;
+---
+
+<div class="w-full md:w-1/2 self-start mb-5 p-4">
+    <div class="flex items-center justify-start gap-2 mb-2">
+        <img src={imgSrc} alt={imgAlt}>
+        <p class="font-black text-xl">{title}</p>
+    </div>
+    <p class="text-sm lg:text-base">
+        <slot />
+    </p>
+</div>

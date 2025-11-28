@@ -1,0 +1,303 @@
+---
+import Layout from "../layouts/Layout.astro";
+import '../styles/global.css';
+import '../components/Button.astro';
+import Button from "../components/Button.astro";
+import Tabela from "../components/Tabela.astro";
+import CartaoVantagem from "../components/CartaoVantagem.astro";
+import { vantagens } from '../data/vantagens.js';
+import { dadosDaTabela, analiseTabela, modulos } from '../data/tabelas.js';
+import BlocoEstatistica from "../components/BlocoEstatistica.astro";
+import { estatisticas, salario } from '../data/estatisticas.js';
+import AreaAtuacao from "../components/AreaAtuacao.astro";
+import { areasDeAtuacao } from '../data/atuacao.js';
+import AccordionButton from "../components/AccordionButton.astro";
+import BlogAccordion from "../components/BlogAccordion.astro";
+import { postsBlog } from "../data/blog";
+---
+
+<Layout
+	title="Bacharelado Letras Libras"
+	description="Curso de bacharelado em Letras e Libras da Uníntese tem 3 anos de duração e conta com a equipe mais preparada do Brasil no ensino da Língua Brasileira de Sinais. Aulas são on-line e podem ser feitas diretamente de sua casa"
+>
+	<main>
+		<section class="bg-[url('/img/fundo-cabecalho.webp')] bg-cover bg-no-repeat">
+			<div class="container mx-auto md:px-4">
+				<div class="grid grid-cols-1 xl:grid-cols-2">
+					<div class="p-5 lg:p-20 text-white flex flex-col gap-6 md:gap-12 justify-center mx-auto">
+						<a href="https://unintese.com.br" target="_blank"><img width="350" height="350" class="mb-5 mx-auto lg:mx-0" src="/img/logo-03.webp" alt="Logo Uníntese"></a>
+						<h1 class="text-pretty text-5xl md:text-7xl font-extrabold text-center lg:text-left">Letras Libras Uníntese</h1>
+						<h2 class="text-pretty text-3xl md:text-5xl font-bold">Transformando milhares de Intérpretes em profissionais</h2>
+						<h3 class="text-xl md:text-2xl">A graduação Bacharelado em Letras Libras é uma formação completa e atualizada para quem busca atuar na área de Tradução e Interpretação de Libras</h3>
+						<div class="flex md:flex-row flex-col justify-evenly items-center gap-6">
+							<img class="w-auto md:w-1/3" src="/img/selo-lider.webp" alt="Selo Líder de Mercado">
+							<img class="w-auto md:w-1/3" src="/img/nota-mec.webp" alt="Selo Nota Máxima no MEC">
+						</div>
+					</div>
+					<div class="flex flex-col justify-end">
+						<img src="/img/cabecalho_letras_libras.png" alt="Mulher sorrindo fazendo o sinal de libras para 'amor'">
+					</div>
+				</div>						
+			</div>				
+		</section>
+
+		<section class="bg-gray-950">
+			<div class="container mx-auto md:px-4">
+				<div class="grid grid-cols-1">
+					<div class="p-5 md:p-20 flex flex-col gap-4 justify-center text-white text-center w-auto xl:w-3/4 mx-auto">
+						<h4 class="text-4xl lg:text-7xl font-bold mb-5">Comece <strong class="text-orange-600">sua carreira</strong> ainda hoje e ganhe 30% de bolsa!</h4>
+						<p class="text-xl lg:text-3xl font-semibold mb-5">Não é apenas um curso para aprender Libras, e sim um curso que te graduará para atuar como um verdadeiro profissional</p>
+						<Button class="w-auto xl:w-1/3 mx-auto bg-orange-600" href="#">Quero uma carreira</Button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section>
+			<div class="container mx-auto px-4 w-full xl:w-3/4">
+				<div class="grid grid-cols-1 w-full xl:w-4/5 mx-auto">
+					<div class="p-5 lg:p-15 text-black flex lg:flex-nowrap flex-wrap justify-between items-end w-full xl:w-4/4 mx-auto">
+						{estatisticas.map((item) => (
+							<BlocoEstatistica {...item} />
+						))}
+					</div> 
+					
+					<Tabela 
+						{...dadosDaTabela}
+						titleSize="text-xl md:text-3xl"
+						headerSize="text-[0.8rem] md:text-2xl"
+						rowSize="text-sm md:text-2xl"
+						containerClass="px-0 mb-1"
+						padding="px-3 py-2 md:px-6 py-4"
+					/>
+
+					<div class="p-5 xl:p-15 flex flex-wrap items-center justify-between w-full mx-auto">
+						{vantagens.map((item) => (
+							<CartaoVantagem imgSrc={item.imgSrc} imgAlt={item.imgAlt} title={item.title}>
+								{item.description}
+							</CartaoVantagem>
+						))}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-gray-950 text-white py-16">
+			<div class="container mx-auto px-4 w-full xl:w-3/5">
+				<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+					<div class="relative w-full pt-[56.25%] lg:col-span-8"> 
+						<iframe 
+							class="absolute top-0 left-0 w-full h-full rounded-3xl shadow-2xl" src="https://www.youtube.com/embed/BSxF8BXn1xg?si=p2gOBljLEpMyE3Bt" 
+							title="YouTube video player" 
+							frameborder="0" 
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+							referrerpolicy="strict-origin-when-cross-origin" 
+							allowfullscreen>
+						</iframe>
+					</div>
+					<div class="flex flex-col gap-2 lg:col-span-4 text-center lg:text-left">
+						<h5 class="font-bold text-3xl lg:text-4xl">Conheça o coordenador</h5>
+						<h6 class="uppercase text-orange-600 font-semibold tracking-wider">me. wiltom dourado</h6>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="pt-5 md:pt-16">
+			<div class="container mx-auto px-4 w-full xl:w-3/4">
+				<div class="grid grid-cols-1 text-black w-full lg:w-4/5 mx-auto">
+					<div class="xl:ml-7">
+						<p class="uppercase text-purple-900 font-bold text-sm">comparativo</p>
+						<h2 class="font-extrabold text-3xl md:text-6xl mb-5 md:mb-10">Por que cursar Letras Libras com a Uníntese?</h2>
+					</div>
+					<Tabela {...analiseTabela} 
+						titleSize="text-xl md:text-3xl"
+						headerSize="text-[0.5rem] md:text-base lg:text-xl"
+						rowSize="text-[0.6rem] md:text-2xl"
+						containerClass="px-0 mb-1"
+						padding="px-1 py-2 xl:px-6 py-4"
+					/>
+				</div>
+
+				<div class="grid grid-cols-1 md:grid-cols-2 text-black w-full lg:w-4/5 mx-auto justify-center my-10 items-center">
+					<div class="xl:ml-7">
+						<h2 class="font-semibold text-2xl md:text-3xl mb-3">Somos os melhores na área da Libras</h2>
+						<p class="font-semibold text-xl md:text-2xl">• Temos os <strong class="text-orange-600">melhores professores da área</strong></p>
+						<p class="font-semibold text-xl md:text-2xl">• Turmas de 30 alunos com encontros semanais por <strong class="text-orange-600">professores surdos e ouvintes para prática da língua</strong></p>
+						<p class="font-semibold text-xl md:text-2xl">• Práticas direcionadas às diferentes esferas <strong class="text-orange-600">de atuação do TILSP</strong></p>
+					</div>
+					<div class="flex items-center justify-center">
+						<img width="350" src="/img/simbolo-pessoa.png" alt="Pessoa fazendo sinal Libras">
+					</div>
+				</div>
+
+				<div class="grid grid-cols-1 md:grid-cols-2 text-black w-full lg:w-4/5 mx-auto justify-end items-center">
+					<div class="flex items-center order-2 md:order-1 justify-center">
+						<img width="350" src="/img/wiltom.webp" alt="Pessoa fazendo sinal Libras">
+					</div>
+					<div class="lg:ml-7 order-1 md:order-2">
+						<p class="font-semibold text-xl md:text-2xl">• Com a nossa <strong class="text-orange-600">metodologia inovadora</strong> o MEC nos autorizou a <strong class="text-orange-600">formação em apenas 3 anos</strong></p>
+						<p class="font-semibold text-xl md:text-2xl">• <strong class="text-orange-600">Currículo flexibilizado</strong> às novas tendências do mercado</p>
+						<p class="font-semibold text-xl md:text-2xl">• <strong class="text-orange-600">Você realizará um estágio profissionalizante</strong></p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="bg-[url('/img/fundo-e-libras.webp')] bg-cover bg-no-repeat py-16">
+			<div class="container mx-auto px-4 w-full lg:w-4/5 xl:w-3/5">
+				<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center text-white">
+					<div class="flex flex-col gap-2 md:col-span-5">
+						<h5 class="font-bold text-3xl xl:text-5xl mb-4 text-shadow-gray-950">Ganhe acesso à Escola de Libras</h5>
+						<h6 class="font-semibold text-gray-950 tracking-wider">Além de desenvolver a fluência em Libras, você terá a oportunidade de praticar a língua brasileira de sinais com o professor durante as aulas ao vivo, graças à nossa Escola de Libras própria.</h6>
+					</div>
+					<div class="relative w-full pt-[56.25%] md:col-span-7"> 
+						<iframe 
+							class="absolute top-0 left-0 w-full h-full rounded-3xl shadow-2xl" src="https://www.youtube.com/embed/YmQf8ew0DoU?si=JFMj1P-D8zuRWhca" 
+							title="YouTube video player" 
+							frameborder="0" 
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+							referrerpolicy="strict-origin-when-cross-origin" 
+							allowfullscreen>
+						</iframe>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="py-16">
+			<div class="container mx-auto px-4 w-full xl:w-3/5">
+				<div class="grid grid-cols-1 md:grid-cols-12 gap-8 text-black">
+					<div class="flex flex-col md:col-span-6 order-2 md:order-1 gap-2">
+						<div class="relative w-full pt-[56.25%] mb-5">
+							<iframe 
+								class="absolute top-0 left-0 w-full h-full rounded-3xl shadow-2xl" src="https://www.youtube.com/embed/hOLMxRahwnM?si=49ny0W_x5529TU0F" 
+								title="YouTube video player" 
+								frameborder="0" 
+								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+								referrerpolicy="strict-origin-when-cross-origin" 
+								allowfullscreen>
+							</iframe>
+						</div>
+						<Button class="w-[90%] mx-auto bg-orange-600" href="#">Ver mais detalhes</Button>
+					</div>
+					<div class="flex flex-col md:col-span-6 order-1 md:order-2 gap-6">
+						<h3 class="font-bold text-3xl">Mercado de trabalho</h3>
+						<p>Imagine trabalhar em áreas como o setor jurídico, religioso, social, educação, mídia, shows e eventos - A demanda por intérpretes de Libras é imensa,
+							e o mercado está repleto de oportunidades incríveis à sua espera. Este é o momento perfeito para se qualificar e mergulhar nesse mundo cheio de oportunidades.
+						</p>
+						<div class="mt-5 lg:mt-10 flex flex-wrap gap-6">
+							<h4 class="font-bold text-3xl">Você poderá atuar em:</h4>
+							{areasDeAtuacao.map((item) => (
+								<AreaAtuacao>{item}</AreaAtuacao>
+							))}
+						</div>
+					</div>
+				</div>
+				<div class="mt-10 md:mt-20 mb-5 md:mb-10 flex flex-col text-center">
+					<h3 class="font-bold text-3xl">Salário base (40 horas semanais)</h3>
+					<p class="text-sm text-gray-400">Fonte: <a class="hover:underline hover:text-orange-600 transition-all duration-500" target="_blank" href="https://www.salario.com.br/profissao/interprete-de-libras-cbo-261425">www.salario.com.br/profissao/interprete-de-libras</a></p>
+				</div>
+				<div class="flex justify-center md:justify-evenly xl:justify-between items-center flex-wrap gap-3 w-full xl:w-3/4 mx-auto">
+					{salario.map((item) => (
+						<BlocoEstatistica {...item} />
+					))}
+				</div>
+				<div class="mt-10 md:mt-20 flex flex-col text-center">
+					<p class="uppercase text-purple-900 text-sm font-bold">grade curricular</p>
+					<h3 class="font-bold text-5xl">O que vou aprender?</h3>
+					<div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-5">
+						{modulos.map((modulo) => (
+							<AccordionButton title={modulo.title} tableData={modulo.data} />
+						))}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="py-16 bg-purple-950">
+			<div class="container mx-auto px-4 w-full xl:w-3/5">
+				<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+					<div class="grid md:col-span-5 text-white border-2 rounded-2xl p-5 place-items-center text-center">
+						<img width="50" src="/img/logo-unintese-simples.png" alt="Logo Uníntese laranja">
+						<p class="font-semibold text-xl my-4">Cadastre-se para mais informações<br>Preencha os campos e clique no botão</p>
+						<div class="w-full xl:w-4/5 text-left">
+							<script type="text/javascript" src="//crm.unintese.com.br/form/generate.js?id=110"></script>
+						</div>
+					</div>
+					<div class="md:col-span-7 text-white text-center flex flex-col justify-center items-center">
+						<p class="text-lg">Graduação em</p>
+						<h3 class="font-bold text-5xl mb-5">Letras e Libras Bacharelado</h3>
+						<p class="text-lg"><strong>Duração:</strong> 3 anos letivos (recessos não inclusos)</p>
+						<p class="text-lg">Início da próxima turma <strong>02/12/2025</strong></p>
+						<p class="text-sm lg:text-lg">Clique no botão abaixo e converse com um dos nossos colaboradores.</p>
+						<Button href="#" class="w-full md:w-2/3 mt-5 bg-orange-600">Saiba o valor promocional</Button>
+					</div>
+				</div>
+			</div>
+		</section>
+		
+		<section class="pt-16 md:py-16">
+			<div class="container mx-auto px-4 w-full xl:w-3/5">
+				<div class="grid grid-cols-1 md:grid-cols-12 gap-8 border-b-2">
+					<div class="grid md:col-span-7 order-2 md:order-1 relative w-full pt-[56.25%] mb-5 md:mb-10">
+						<iframe 
+							class="absolute top-0 left-0 w-full h-full rounded-3xl shadow-2xl" src="https://www.youtube.com/embed/kt9Fi5FW0ZE?si=B5FKsJGS34WhUj93" 
+							title="YouTube video player" 
+							frameborder="0" 
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+							referrerpolicy="strict-origin-when-cross-origin" 
+							allowfullscreen>
+						</iframe>
+					</div>
+					<div class="md:col-span-5 order-1 md:order-2 flex flex-col justify-center">
+						<p class="font-bold uppercase text-sm text-purple-900">receba dinheiro de volta</p>
+						<h3 class="font-semibold text-gray-900 text-6xl lg:text-7xl">O que é Cashback?</h3>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="py-16">
+			<div class="container mx-auto px-4 w-full xl:w-3/5">
+				<div class="grid grid-cols-1 md:grid-cols-2">
+					{postsBlog.map((post) => (
+						<BlogAccordion {... post} />
+					))}
+				</div>
+			</div>
+		</section>
+	</main>	
+
+	<footer class="py-8 bg-gray-950">
+		<div class="container mx-auto px-4 w-full lg:w-3/5">
+			<div class="grid grid-cols-1">
+				<dir class="flex flex-col items-center justify-center gap-5 text-white">
+					<div class="text-center">
+						<h3 class="font-bold text-2xl">Alguma dúvida?</h3>
+						<p>Entre em contato com a gente:</p>
+					</div>
+					<Button href="https://api.whatsapp.com/send/?phone=555599003847&text=Olá%2C+gostaria+de+mais+informações&type=phone_number&app_absent=0" class="w-full md:w-2/4 text-xl flex items-center justify-center gap-2 bg-green-600"><img width="20" src="/img/icone-whats.svg" alt="Icone whatsapp">
+						Enviar mensagem	
+					</Button>
+					<div class="flex items-center justify-center gap-6">
+						<a href="https://instagram.com.br/unintese" target="_blank" class="flex items-center justify-center gap-2 transition-colors duration-700 hover:text-orange-600">
+							<img src="/img/icone-insta.svg" alt="Icone instagram">
+							<p>@unintese</p>
+						</a>
+						<a href="https://x.com.br/unintese" target="_blank" class="flex items-center justify-center gap-2 transition-colors duration-700 hover:text-orange-600">
+							<img src="/img/icone-twitter.svg" alt="Icone twitter">
+							<p>@unintese</p>
+						</a>
+						<a href="https://facebook.com.br/unintese" target="_blank" class="flex items-center justify-center gap-2 transition-colors duration-700 hover:text-orange-600">
+							<img src="/img/icone-face.svg" alt="Icone facebook">
+							<p>/unintese</p>
+						</a>
+					</div>
+					<p>Telefone para contato: <a class="font-bold transition-colors duration-700 hover:text-orange-600" target="_blank" href="https://api.whatsapp.com/send/?phone=555533124002&text=Olá%2C+gostaria+de+mais+informações&type=phone_number&app_absent=0">(55) 3312-4002</a></p>
+				</dir>
+			</div>
+		</div>
+	</footer>
+
+</Layout>
